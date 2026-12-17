@@ -1,4 +1,4 @@
-/* Suplemento "Imprimir com logo" (Magnex): coleta o e-mail aberto e abre a página de impressão. */
+/* Suplemento "Impressão Magnex": coleta o e-mail aberto e abre a página de impressão. */
 (function () {
   "use strict";
 
@@ -71,6 +71,8 @@
         para: (item.to || []).map(endereco),
         cc: (item.cc || []).map(endereco),
         data: data ? new Date(data).toISOString() : "",
+        anexos: (item.attachments || []).filter(function (a) { return !a.isInline; })
+          .map(function (a) { return { nome: a.name || "", tamanho: a.size || 0 }; }),
         corpo: trocarCids(r[0] || "", r[1])
       };
     });

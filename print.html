@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>E-mail Magnex</title>
-<link rel="stylesheet" href="print.css">
+<link rel="stylesheet" href="print.css?v=3">
 <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-<script src="print.js"></script>
+<script src="print.js?v=3"></script>
 </head>
 <body>
 <div id="barra" class="sem-impressao">
@@ -13,15 +13,18 @@
   <button id="btnFechar" type="button">Fechar</button>
   <span id="status">Carregando o e-mail...</span>
 </div>
-<table class="pagina">
-  <thead><tr><td>
-    <div class="cabecalho"><img src="assets/logo.png" alt="Magnex"></div>
-  </td></tr></thead>
-  <tbody><tr><td>
-    <h1 id="assunto"></h1>
-    <table id="meta"></table>
-    <div id="corpo"></div>
-  </td></tr></tbody>
-</table>
+<div class="folha">
+  <div class="topo">
+    <div class="marca-outlook">
+      <img id="iconeOutlook" src="assets/outlook.png" alt="" onerror="this.remove()">
+      <span>Outlook</span>
+    </div>
+    <img class="logo-magnex" src="assets/logo.png" alt="Magnex">
+  </div>
+  <h1 id="assunto"></h1>
+  <table id="meta"></table>
+  <div id="anexos"></div>
+  <div id="corpo"></div>
+</div>
 </body>
 </html>

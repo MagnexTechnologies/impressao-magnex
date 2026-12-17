@@ -1,25 +1,42 @@
-@page { size: A4; margin: 12mm 14mm; }
-html, body { margin: 0; padding: 0; background: #fff; color: #1b2a3a;
-  font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 11pt; }
-#barra { position: sticky; top: 0; z-index: 10; background: #f3f6f8; border-bottom: 1px solid #d5dde3;
+@page { size: A4; margin: 12mm 12mm; }
+html, body { margin: 0; padding: 0; background: #fff; color: #000;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", Calibri, Arial, sans-serif; font-size: 10pt; }
+
+/* Barra de botões (não sai na impressão) */
+#barra { position: sticky; top: 0; z-index: 10; background: #f3f2f1; border-bottom: 1px solid #e1dfdd;
   padding: 8px 12px; display: flex; gap: 8px; align-items: center; }
-#barra button { font: inherit; padding: 6px 14px; border-radius: 4px; border: 1px solid #0f2a44;
-  background: #0f2a44; color: #fff; cursor: pointer; }
-#barra #btnFechar { background: #fff; color: #0f2a44; }
+#barra button { font: inherit; padding: 5px 14px; border-radius: 4px; border: 1px solid #0f6cbd;
+  background: #0f6cbd; color: #fff; cursor: pointer; }
+#barra #btnFechar { background: #fff; color: #242424; border-color: #d1d1d1; }
 #barra button[disabled] { opacity: .5; cursor: default; }
-#status { color: #4a5a6a; font-size: 10pt; }
-table.pagina { width: 100%; border-collapse: collapse; }
-table.pagina > thead > tr > td, table.pagina > tbody > tr > td { padding: 0 16px; }
-.cabecalho { padding: 10px 0 8px; margin-bottom: 12px; border-bottom: 2px solid #5b9bb5; }
-.cabecalho img { height: 46px; width: auto; display: block; }
-h1#assunto { font-size: 15pt; font-weight: 600; margin: 4px 0 8px; }
-table#meta { border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
-table#meta th { text-align: left; font-weight: 600; padding: 1px 10px 1px 0; vertical-align: top; white-space: nowrap; }
+#status { color: #616161; }
+
+/* Folha no mesmo formato da impressão do Outlook */
+.folha { padding: 16px 20px; }
+.topo { display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 6px; border-bottom: 1px solid #000; }
+.marca-outlook { display: flex; align-items: center; gap: 8px; font-size: 13pt; color: #242424; }
+.marca-outlook img { height: 22px; width: auto; }
+.logo-magnex { height: 34px; width: auto; display: block; }
+
+h1#assunto { font-size: 13pt; font-weight: 700; margin: 10px 0 0; padding-bottom: 6px;
+  border-bottom: 1px solid #000; }
+
+table#meta { border-collapse: collapse; margin: 10px 0 0 12px; }
+table#meta th { text-align: left; font-weight: 700; padding: 1px 12px 1px 0; vertical-align: top; white-space: nowrap; }
 table#meta td { padding: 1px 0; }
-#corpo { border-top: 1px solid #d5dde3; padding-top: 12px; overflow-wrap: anywhere; }
+
+#anexos { margin: 14px 0 0 12px; }
+#anexos .qtd { display: flex; align-items: center; gap: 4px; }
+#anexos .qtd svg { width: 12px; height: 12px; }
+#anexos .nomes { margin-top: 4px; }
+#anexos:empty { display: none; }
+
+#corpo { margin-top: 28px; overflow-wrap: anywhere; }
 #corpo img { max-width: 100%; height: auto; }
 #corpo table { max-width: 100%; }
+
 @media print {
   .sem-impressao { display: none !important; }
-  table.pagina > thead { display: table-header-group; }
+  .folha { padding: 0; }
 }

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Suplemento "Imprimir com logo" (Magnex). Endereço: repositório imprimir-com-logo da conta magnex-admin no GitHub Pages. Se o endereço mudar, troque https://magnex-admin.github.io/imprimir-com-logo em todo o arquivo. -->
+<!-- Suplemento "Impressão Magnex". Endereço: GitHub Pages do repositório MagnexTechnologies/impressao-magnex. -->
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
            xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
            xsi:type="MailApp">
   <Id>33995387-a92d-45ba-b03c-1b104c861ccf</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.1.0.0</Version>
   <ProviderName>Magnex</ProviderName>
   <DefaultLocale>pt-BR</DefaultLocale>
   <DisplayName DefaultValue="Imprimir com logo"/>
-  <Description DefaultValue="Abre o e-mail numa página com o logo da Magnex no topo, pronta para imprimir."/>
-  <IconUrl DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-64.png"/>
-  <HighResolutionIconUrl DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-128.png"/>
-  <SupportUrl DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/index.html"/>
+  <Description DefaultValue="Imprime o e-mail no formato do Outlook, com o logo da Magnex no topo."/>
+  <IconUrl DefaultValue="https://magnextechnologies.github.io/impressao-magnex/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://magnextechnologies.github.io/impressao-magnex/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://magnextechnologies.github.io/impressao-magnex/index.html"/>
   <AppDomains>
-    <AppDomain>https://magnex-admin.github.io</AppDomain>
+    <AppDomain>https://magnextechnologies.github.io</AppDomain>
   </AppDomains>
   <Hosts>
     <Host Name="Mailbox"/>
@@ -28,7 +28,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/index.html"/>
+        <SourceLocation DefaultValue="https://magnextechnologies.github.io/impressao-magnex/index.html"/>
         <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -75,19 +75,19 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icone.16" DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-16.png"/>
-        <bt:Image id="Icone.32" DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-32.png"/>
-        <bt:Image id="Icone.80" DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-80.png"/>
+        <bt:Image id="Icone.16" DefaultValue="https://magnextechnologies.github.io/impressao-magnex/assets/icon-16.png"/>
+        <bt:Image id="Icone.32" DefaultValue="https://magnextechnologies.github.io/impressao-magnex/assets/icon-32.png"/>
+        <bt:Image id="Icone.80" DefaultValue="https://magnextechnologies.github.io/impressao-magnex/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Commands.Url" DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/commands.html"/>
+        <bt:Url id="Commands.Url" DefaultValue="https://magnextechnologies.github.io/impressao-magnex/commands.html"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="Grupo.Label" DefaultValue="Magnex"/>
         <bt:String id="Botao.Label" DefaultValue="Imprimir com logo"/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="Botao.Dica" DefaultValue="Abre este e-mail com o logo da Magnex no topo, pronto para imprimir."/>
+        <bt:String id="Botao.Dica" DefaultValue="Imprime este e-mail no formato do Outlook, com o logo da Magnex no topo."/>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

@@ -1,4 +1,4 @@
-/* Página de impressão do suplemento "Imprimir com logo" (Magnex). */
+/* Página de impressão do suplemento "Impressão Magnex": mesmo formato da impressão do Outlook, com o logo da Magnex à direita. */
 (function () {
   "use strict";
 
@@ -24,6 +24,37 @@
     var th = document.createElement("th"); th.textContent = rotulo;
     var td = document.createElement("td"); td.textContent = valor;
     tr.appendChild(th); tr.appendChild(td); tabela.appendChild(tr);
+  }
+
+  /* Data no formato da impressão do Outlook: "Qua, 16/12/2026 19:43" */
+  function dataOutlook(d) {
+    if (isNaN(d.getTime())) { return ""; }
+    var dias = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+    function dois(n) { return (n < 10 ? "0" : "") + n; }
+    return dias[d.getDay()] + ", " + dois(d.getDate()) + "/" + dois(d.getMonth() + 1) + "/" + d.getFullYear() +
+      " " + dois(d.getHours()) + ":" + dois(d.getMinutes());
+  }
+
+  function tamanho(bytes) {
+    if (!bytes) { return "0 KB"; }
+    if (bytes < 1024 * 1024) { return Math.max(1, Math.round(bytes / 1024)) + " KB"; }
+    return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB";
+  }
+
+  /* Linha de anexos como no Outlook: "1 anexo (18 KB)" e os nomes abaixo */
+  function mostrarAnexos(lista) {
+    var caixa = document.getElementById("anexos");
+    if (!lista.length) { return; }
+    var total = lista.reduce(function (s, a) { return s + (a.tamanho || 0); }, 0);
+    var qtd = document.createElement("div"); qtd.className = "qtd";
+    qtd.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#424242" stroke-width="1.3" ' +
+      'd="M11 5.5 6.2 10.3a1.3 1.3 0 0 1-1.8-1.8l5.3-5.3a2.4 2.4 0 0 1 3.4 3.4l-5.6 5.6a3.5 3.5 0 0 1-5-5L7 2.3"/></svg>';
+    var txt = document.createElement("span");
+    txt.textContent = lista.length + (lista.length === 1 ? " anexo" : " anexos") + " (" + tamanho(total) + ")";
+    qtd.appendChild(txt);
+    var nomes = document.createElement("div"); nomes.className = "nomes";
+    nomes.textContent = lista.map(function (a) { return a.nome + ";"; }).join(" ");
+    caixa.appendChild(qtd); caixa.appendChild(nomes);
   }
 
   /* Remove tudo o que pode executar código no HTML do e-mail. */
@@ -67,12 +98,10 @@
     document.getElementById("assunto").textContent = dados.assunto || "(sem assunto)";
     var meta = document.getElementById("meta");
     linhaMeta(meta, "De", formatarEndereco(dados.de));
-    if (dados.data) {
-      var d = new Date(dados.data);
-      linhaMeta(meta, "Enviado", d.toLocaleString("pt-BR", { dateStyle: "full", timeStyle: "short" }));
-    }
+    if (dados.data) { linhaMeta(meta, "Data", dataOutlook(new Date(dados.data))); }
     linhaMeta(meta, "Para", (dados.para || []).map(formatarEndereco).join("; "));
     linhaMeta(meta, "Cc", (dados.cc || []).map(formatarEndereco).join("; "));
+    mostrarAnexos(dados.anexos || []);
     document.getElementById("corpo").appendChild(limparHtml(dados.corpo || ""));
     var btn = document.getElementById("btnImprimir");
     btn.disabled = false;
