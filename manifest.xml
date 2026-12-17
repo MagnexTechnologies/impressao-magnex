@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Suplemento "Imprimir com logo" (Magnex). Endereço: repositório imprimir-com-logo da conta magnex-admin no GitHub Pages. Se o endereço mudar, troque https://magnex-admin.github.io/imprimir-com-logo em todo o arquivo. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>33995387-a92d-45ba-b03c-1b104c861ccf</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Magnex</ProviderName>
+  <DefaultLocale>pt-BR</DefaultLocale>
+  <DisplayName DefaultValue="Imprimir com logo"/>
+  <Description DefaultValue="Abre o e-mail numa página com o logo da Magnex no topo, pronta para imprimir."/>
+  <IconUrl DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/index.html"/>
+  <AppDomains>
+    <AppDomain>https://magnex-admin.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.3"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/index.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.3">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="magnexImprimirGrupo">
+                <Label resid="Grupo.Label"/>
+                <Control xsi:type="Button" id="magnexImprimirBotao">
+                  <Label resid="Botao.Label"/>
+                  <Supertip>
+                    <Title resid="Botao.Label"/>
+                    <Description resid="Botao.Dica"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icone.16"/>
+                    <bt:Image size="32" resid="Icone.32"/>
+                    <bt:Image size="80" resid="Icone.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>imprimirComLogo</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icone.16" DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-16.png"/>
+        <bt:Image id="Icone.32" DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-32.png"/>
+        <bt:Image id="Icone.80" DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://magnex-admin.github.io/imprimir-com-logo/commands.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Grupo.Label" DefaultValue="Magnex"/>
+        <bt:String id="Botao.Label" DefaultValue="Imprimir com logo"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Botao.Dica" DefaultValue="Abre este e-mail com o logo da Magnex no topo, pronto para imprimir."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
